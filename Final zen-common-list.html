@@ -1,0 +1,905 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final zen-common-list.html</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><p><a href="http://zen-common-list.md">zen-common-list.md</a></p>
+<h1 id="zencommonlistcomponent-usage-guide">ZenCommonListComponent Usage Guide</h1>
+<h2 id="overview">Overview</h2>
+<p><code>ZenCommonListComponent</code> is a versatile Angular component designed to handle common list operations like displaying data, pagination, sorting, and custom actions. It can be integrated into your Angular application to simplify the management of lists, tables, or any other structured data.</p>
+<h2 id="how-to-access-the-component">How to Access the Component</h2>
+<p>To use the <code>ZenCommonListComponent</code>, you need to follow these steps:</p>
+<h3 id="import-the-component">1. Import the Component</h3>
+<p>First, ensure that you have imported the <code>ZenCommonListComponent</code> into your Angular module or directly in your component (if using standalone components).</p>
+<h4 id="importing-in-a-module">Importing in a Module</h4>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">import</span> <span class="token punctuation">{</span> ZenCommonListComponent <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@zen/common-list'</span><span class="token punctuation">;</span>
+
+@<span class="token function">NgModule</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+  declarations<span class="token punctuation">:</span> <span class="token punctuation">[</span>
+    <span class="token comment">// other components</span>
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  imports<span class="token punctuation">:</span> <span class="token punctuation">[</span>
+    <span class="token comment">// other modules</span>
+    ZenCommonListComponent<span class="token punctuation">,</span>
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  providers<span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword">export</span> <span class="token keyword">class</span> <span class="token class-name">YourModuleName</span> <span class="token punctuation">{</span> <span class="token punctuation">}</span>
+
+</code></pre>
+<h4 id="importing-in-a-standalone-component">Importing in a Standalone Component</h4>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">import</span> <span class="token punctuation">{</span> Component <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@angular/core'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> ZenCommonListComponent <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@zen/common-list'</span><span class="token punctuation">;</span>
+
+@<span class="token function">Component</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+  selector<span class="token punctuation">:</span> <span class="token string">'your-component-selector'</span><span class="token punctuation">,</span>
+  standalone<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span>
+  imports<span class="token punctuation">:</span> <span class="token punctuation">[</span>ZenCommonListComponent<span class="token punctuation">]</span><span class="token punctuation">,</span>
+  templateUrl<span class="token punctuation">:</span> <span class="token string">'./your-component.component.html'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword">export</span> <span class="token keyword">class</span> <span class="token class-name">YourComponent</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Your component logic</span>
+<span class="token punctuation">}</span>
+
+</code></pre>
+<h3 id="import-translation-service-for-pagination-and-list-translation">2. Import Translation Service for Pagination and List Translation</h3>
+<p>In Parent component imports</p>
+<pre><code>import { LoadTranslationService } from  '@zen/core/services/load-translation.service';
+
+</code></pre>
+<p>In Parent Component Constructor</p>
+<pre><code>constructor(private  translationService: LoadTranslationService ) { 
+    this.translationService.multiLoadTranslation(['paginator']);
+    this.translationService.multiLoadTranslation(['zen_common_list']);
+}
+
+</code></pre>
+<h3 id="add-the-component-to-your-template">3. Add the Component to Your Template</h3>
+<p>Once imported, you can add the <code>ZenCommonListComponent</code> to your template:</p>
+<pre class=" language-html"><code class="prism  language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zen-common-list</span>
+  <span class="token attr-name">[columnDetails]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>columnDetails<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[commonList]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>commonListDetails<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[service]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>dataService<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[headerActions]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>headerActions<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[actionsIcon]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>actionIcons<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[moreActionsIcon]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>moreActions<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[singleItemSelect]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>selectedItem<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[customMatMenu]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>customMenu<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[showCustomMenu]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>showMenu<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[clickable]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>isClickable<span class="token punctuation">"</span></span>
+  <span class="token attr-name">[errorHandler]</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>hasError<span class="token punctuation">"</span></span>
+  <span class="token attr-name">(customEvent)</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>handleCustomEvent($event)<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zen-common-list</span><span class="token punctuation">&gt;</span></span>
+
+</code></pre>
+<h2 id="inputs">Inputs</h2>
+<p>The <code>ZenCommonListComponent</code> comes with several input properties that allow you to customize its behavior and appearance. Here’s a detailed description of each input:</p>
+<h3 id="input-columndetails-commonlistcolumndetails"><code>@Input() columnDetails: CommonListColumnDetails[][]</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>CommonListColumnDetails[][]</code></li>
+<li><strong>Description</strong>: A 2D array defining the details of each column in the list. This includes the column name, data type, and any custom formatting.</li>
+</ul>
+<h3 id="input-commonlist-commonlistdetails"><code>@Input() commonList: CommonListDetails</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>CommonListDetails</code></li>
+<li><strong>Description</strong>: General details about the list, such as the list’s title, pagination settings, and initial data load.</li>
+</ul>
+<h3 id="input-service-commonlistbase"><code>@Input() service: CommonListBase</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>CommonListBase</code></li>
+<li><strong>Description</strong>: A service that implements the <code>CommonListBase</code> interface, used to load and manage the list data.</li>
+</ul>
+<h3 id="input-headeractions-headeraction--undefined"><code>@Input() headerActions: HeaderAction[] | undefined</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>HeaderAction[] | undefined</code></li>
+<li><strong>Description</strong>: An array of actions that appear in the header of the list. These actions are typically buttons or icons that trigger specific events.</li>
+</ul>
+<h3 id="input-actionsicon-rowactionicons--undefined"><code>@Input() actionsIcon: RowActionIcons[] | undefined</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>RowActionIcons[]| undefined</code></li>
+<li><strong>Description</strong>: An icon or set of icons representing actions that can be performed on the list items.</li>
+</ul>
+<h3 id="input-moreactionsicon-rowmoreactionicons--undefined"><code>@Input() moreActionsIcon: RowMoreActionIcons[] | undefined</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>RowMoreActionIcons[] | undefined</code></li>
+<li><strong>Description</strong>: An array of icons for additional actions that can be performed on list items.</li>
+</ul>
+<h3 id="input-singleitemselect-any"><code>@Input() singleItemSelect: any</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>any</code></li>
+<li><strong>Description</strong>: The selected item in the list, is typically used with radio buttons or single-selection dropdowns.</li>
+</ul>
+<h3 id="input-custommatmenu-zenmenucomponent"><code>@Input() customMatMenu: ZenMenuComponent</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>ZenMenuComponent</code></li>
+<li><strong>Description</strong>: A reference to a custom Zen Material menu that can be displayed alongside list items.</li>
+</ul>
+<h3 id="input-showcustommenu-boolean"><code>@Input() showCustomMenu: boolean</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>boolean</code></li>
+<li><strong>Description</strong>: Controls the visibility of the custom menu. Set to <code>true</code> to display the custom menu.</li>
+</ul>
+<h3 id="input-clickable-boolean"><code>@Input() clickable: boolean</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>boolean</code></li>
+<li><strong>Description</strong>: Determines whether the list items are clickable. This is useful for toggling between read-only and interactive modes.</li>
+<li><strong>Default</strong>: <code>false</code></li>
+</ul>
+<h3 id="input-errorhandler-boolean"><code>@Input() errorHandler: boolean</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>boolean</code></li>
+<li><strong>Description</strong>: A flag to enable or disable error handling within the component. When set to <code>true</code>, the component manages and displays errors.</li>
+<li><strong>Default</strong>: <code>false</code></li>
+</ul>
+<h2 id="outputs">Outputs</h2>
+<p>The <code>ZenCommonListComponent</code> also emits several custom events through its output properties. These events allow parent components to respond to user interactions.</p>
+<h3 id="output-customevent-eventemittercommonlistcustomevent"><code>@Output() customEvent: EventEmitter&lt;CommonListCustomEvent&gt;</code></h3>
+<ul>
+<li><strong>Type</strong>: <code>EventEmitter&lt;CommonListCustomEvent&gt;</code></li>
+<li><strong>Description</strong>: Emits a <code>CommonListCustomEvent</code> whenever a custom action is triggered within the component. This can include events like sorting, searching, or clicking on an action button.</li>
+</ul>
+<h4 id="example-usage">Example Usage:</h4>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token function">handleCustomEvent</span><span class="token punctuation">(</span>event<span class="token punctuation">:</span> CommonListCustomEvent<span class="token punctuation">)</span><span class="token punctuation">:</span> <span class="token keyword">void</span> <span class="token punctuation">{</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Custom event triggered:'</span><span class="token punctuation">,</span> event<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token comment">// Perform actions based on the event type</span>
+<span class="token punctuation">}</span>
+
+</code></pre>
+<h2 id="commonlistcustomevent-interface"><code>CommonListCustomEvent</code> Interface</h2>
+<p>The <code>CommonListCustomEvent</code> interface defines the structure of the event object emitted by various interactions within the <code>ZenCommonListComponent</code>.</p>
+<h3 id="properties">Properties</h3>
+<ul>
+<li><strong><code>eventType</code></strong>: A string representing the type of event that was triggered. This property corresponds to one of the values defined in the <code>CommonListEmitEvents</code> enum.</li>
+<li><strong><code>data</code></strong>: An object containing relevant data associated with the event. The structure of this object depends on the specific event type.</li>
+<li><strong><code>target</code></strong> <em>(optional)</em>: A string representing the target element or context of the event, if applicable.</li>
+</ul>
+<h3 id="example">Example:</h3>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">export</span> <span class="token keyword">interface</span> <span class="token class-name">CommonListCustomEvent</span> <span class="token punctuation">{</span>
+  eventType<span class="token punctuation">:</span> CommonListEmitEvents<span class="token punctuation">;</span>
+  data<span class="token punctuation">:</span> object<span class="token punctuation">;</span>
+  target<span class="token operator">?</span><span class="token punctuation">:</span> <span class="token keyword">string</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+</code></pre>
+<h2 id="commonlistemitevents-enum"><code>CommonListEmitEvents</code> Enum</h2>
+<p>The <code>CommonListEmitEvents</code> enum lists all the different types of events that the <code>ZenCommonListComponent</code> can emit.</p>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">export</span> <span class="token keyword">enum</span> CommonListEmitEvents <span class="token punctuation">{</span>
+    RADIO_BUTTON <span class="token operator">=</span> <span class="token string">'RADIO_BUTTON'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when a radio button is clicked.</span>
+    ROW_ELEMENT_CLICK <span class="token operator">=</span> <span class="token string">'ROW_ELEMENT_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when something inside a row is clicked.</span>
+    ROW_ACTIONS_CLICK <span class="token operator">=</span> <span class="token string">'ROW_ACTIONS_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when a row's action button is clicked.</span>
+    COLUMN_CLICK <span class="token operator">=</span> <span class="token string">'COLUMN_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when a column header is clicked.</span>
+    CHECKBOX_CLICK <span class="token operator">=</span> <span class="token string">'CHECKBOX_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when a checkbox is clicked.</span>
+    HEADER_ICON_CLICK <span class="token operator">=</span> <span class="token string">'HEADER_ICON_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when an icon in the header is clicked.</span>
+    HEADER_BUTTON_CLICK <span class="token operator">=</span> <span class="token string">'HEADER_BUTTON_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when a button in the header is clicked.</span>
+    HEADER_FILTER_CLICK <span class="token operator">=</span> <span class="token string">'HEADER_FILTER_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when a filter option in the header is clicked.</span>
+    HEADER_DROPDOWN_CLICK <span class="token operator">=</span> <span class="token string">'HEADER_DROPDOWN_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when a dropdown in the header is clicked.</span>
+    HEADER_DATEPICKER_CLICK <span class="token operator">=</span> <span class="token string">'HEADER_DATEPICKER_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when a date picker in the header is clicked.</span>
+    SINGLE_CHECKBOX_CLICK <span class="token operator">=</span> <span class="token string">'SINGLE_CHECKBOX_CLICK'</span><span class="token punctuation">,</span> <span class="token comment">// Triggered when a single checkbox in a list is clicked.</span>
+    MASTER_CHECKBOX_CLICK <span class="token operator">=</span> <span class="token string">'MASTER_CHECKBOX_CLICK'</span> <span class="token comment">// </span>
+<span class="token punctuation">}</span>
+
+</code></pre>
+<h2 id="mycolumndetails-configuration"><code>myColumnDetails</code> Configuration</h2>
+<p>The <code>myColumnDetails</code> array defines the configuration for columns in the <code>ZenCommonListComponent</code>. Each column can have various settings based on the <code>CommonListColumnDetails</code> interface.</p>
+<h3 id="column-configuration-example">Column Configuration Example</h3>
+<pre class=" language-typescript"><code class="prism  language-typescript">myColumnDetails<span class="token punctuation">:</span> CommonListColumnDetails<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+  <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> 
+      dataField<span class="token punctuation">:</span> <span class="token string">'checked'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field name for the checkbox</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'CheckBox'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Type of column (e.g., CheckBox)</span>
+      displayCondition<span class="token punctuation">:</span> <span class="token string">'isHideCheckBox'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Condition to hide/show checkbox</span>
+      columnName<span class="token punctuation">:</span> <span class="token string">'Select'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Column header name</span>
+      fxFlex<span class="token punctuation">:</span> <span class="token number">5</span> <span class="token comment">// Optional: Flex layout for column width</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> 
+      dataField<span class="token punctuation">:</span> <span class="token string">'orderId'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field name for order ID</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Text'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Type of column (e.g., Text)</span>
+      <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'order-id'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: CSS class for styling</span>
+      columnName<span class="token punctuation">:</span> <span class="token string">'Order ID'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Column header name</span>
+      fxFlex<span class="token punctuation">:</span> <span class="token number">10</span> <span class="token comment">// Optional: Flex layout for column width</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> 
+      dataField<span class="token punctuation">:</span> <span class="token string">'customerName'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field name for customer name</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Text'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Type of column (e.g., Text)</span>
+      <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'customer-name'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: CSS class for styling</span>
+      columnName<span class="token punctuation">:</span> <span class="token string">'Customer Name'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Column header name</span>
+      fxFlex<span class="token punctuation">:</span> <span class="token number">20</span> <span class="token comment">// Optional: Flex layout for column width</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> 
+      dataField<span class="token punctuation">:</span> <span class="token string">'orderDate'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field name for order date</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'DateTime'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Type of column (e.g., DateTime)</span>
+      <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'order-date'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: CSS class for styling</span>
+      columnName<span class="token punctuation">:</span> <span class="token string">'Order Date'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Column header name</span>
+      fxFlex<span class="token punctuation">:</span> <span class="token number">15</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Flex layout for column width</span>
+      format<span class="token punctuation">:</span> <span class="token string">'MM/DD/YYYY'</span> <span class="token comment">// Optional: Date format</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> 
+      dataField<span class="token punctuation">:</span> <span class="token string">'totalAmount'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field name for total amount</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Amount'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Type of column (e.g., Amount)</span>
+      <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'total-amount'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: CSS class for styling</span>
+      columnName<span class="token punctuation">:</span> <span class="token string">'Total Amount'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Column header name</span>
+      fxFlex<span class="token punctuation">:</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Flex layout for column width</span>
+      currency<span class="token punctuation">:</span> <span class="token string">'$'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Currency symbol</span>
+      isFloat<span class="token punctuation">:</span> <span class="token keyword">true</span> <span class="token comment">// Optional: Indicates if amount should be a float</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> 
+      dataField<span class="token punctuation">:</span> <span class="token string">'status'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field name for status</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Text'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Type of column (e.g., Text)</span>
+      <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'status'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: CSS class for styling</span>
+      columnName<span class="token punctuation">:</span> <span class="token string">'Status'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Column header name</span>
+      fxFlex<span class="token punctuation">:</span> <span class="token number">15</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Flex layout for column width</span>
+      classCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Optional: Class name based on status</span>
+        <span class="token string">'Pending'</span><span class="token punctuation">:</span> <span class="token string">'status-pending'</span><span class="token punctuation">,</span>
+        <span class="token string">'Completed'</span><span class="token punctuation">:</span> <span class="token string">'status-completed'</span><span class="token punctuation">,</span>
+        <span class="token string">'Cancelled'</span><span class="token punctuation">:</span> <span class="token string">'status-cancelled'</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      iconCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Optional: Icon based on status</span>
+        <span class="token string">'Pending'</span><span class="token punctuation">:</span> <span class="token string">'pending-icon'</span><span class="token punctuation">,</span>
+        <span class="token string">'Completed'</span><span class="token punctuation">:</span> <span class="token string">'completed-icon'</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      toolTipCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Optional: Tooltip text based on status</span>
+        <span class="token string">'Pending'</span><span class="token punctuation">:</span> <span class="token string">'This order is pending'</span><span class="token punctuation">,</span>
+        <span class="token string">'Completed'</span><span class="token punctuation">:</span> <span class="token string">'This order is completed'</span>
+      <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> 
+      dataField<span class="token punctuation">:</span> <span class="token string">'paymentMethod'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field name for payment method</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Text'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Type of column (e.g., Text)</span>
+      <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'payment-method'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: CSS class for styling</span>
+      columnName<span class="token punctuation">:</span> <span class="token string">'Payment Method'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Column header name</span>
+      fxFlex<span class="token punctuation">:</span> <span class="token number">15</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Flex layout for column width</span>
+      linkText<span class="token punctuation">:</span> <span class="token string">'View Payment Details'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Link text for payment details</span>
+      displayCondition<span class="token punctuation">:</span> <span class="token string">'showPaymentMethod'</span> <span class="token comment">// Optional: Condition to show payment method</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+</code></pre>
+<h3 id="properties-explained">Properties Explained</h3>
+<ul>
+<li><strong><code>type</code></strong>: Specifies the type of data in the column, such as Text, CheckBox, DateTime, or Amount. <em>(Required)</em></li>
+<li><strong><code>dataField</code></strong>: The main field name from the data source to be displayed in the column. <em>(Required)</em></li>
+<li><strong><code>alternativeField</code></strong>: A fallback field to display if the <code>dataField</code> is empty or unavailable. <em>(Optional)</em></li>
+<li><strong><code>columnName</code></strong>: The display name for the column header. <em>(Optional)</em></li>
+<li><strong><code>class</code></strong>: CSS class name for styling the column. <em>(Optional)</em></li>
+<li><strong><code>fxFlex</code></strong>: Flex layout width for the column, defining responsive layout sizing. <em>(Optional)</em></li>
+<li><strong><code>displayCondition</code></strong>: Condition that determines the visibility of the column. <em>(Optional)</em></li>
+<li><strong><code>format</code></strong>: Format specification, especially useful for date fields to define display format. <em>(Optional)</em></li>
+<li><strong><code>isFloat</code></strong>: Indicates whether numerical values should be formatted as floating-point numbers. <em>(Optional)</em></li>
+<li><strong><code>currency</code></strong>: Currency symbol or code, used for columns displaying amounts. <em>(Optional)</em></li>
+<li><strong><code>style</code></strong>: CSS styles applied specifically for image-type columns. <em>(Optional)</em></li>
+<li><strong><code>contentAlignment</code></strong>: Alignment of content within the column (e.g., left, center, right). <em>(Optional)</em></li>
+<li><strong><code>icon</code></strong>: Icon to display alongside the column content, if applicable. <em>(Optional)</em></li>
+<li><strong><code>iconType</code></strong>: Specifies the type or style of the icon (e.g., material icon, font awesome). <em>(Optional)</em></li>
+<li><strong><code>iconToolTip</code></strong>: Tooltip text for the icon, providing additional information on hover. <em>(Optional)</em></li>
+<li><strong><code>backgroundColor</code></strong>: Background color for the column, typically used for chip or badge displays. <em>(Optional)</em></li>
+<li><strong><code>iconColor</code></strong>: Color of the icon displayed in the column. <em>(Optional)</em></li>
+<li><strong><code>classCondition</code></strong>: Mapping of specific field values to CSS classes for conditional styling. <em>(Optional)</em></li>
+<li><strong><code>iconCondition</code></strong>: Mapping of specific field values to icons for conditional display. <em>(Optional)</em></li>
+<li><strong><code>toolTipCondition</code></strong>: Mapping of specific field values to tooltip texts, providing context-sensitive information. <em>(Optional)</em></li>
+<li><strong><code>toggleCondition</code></strong>: Conditions for displaying a toggle in the column, specifying the field and value for activation. <em>(Optional; applies only to toggle types)</em></li>
+<li><strong><code>isColumnClick</code></strong>: Specifies whether the column content is clickable, enabling actions on click. <em>(Optional)</em></li>
+<li><strong><code>linkText</code></strong>: Text for any links within the column content, if applicable. <em>(Optional)</em></li>
+<li><strong><code>ribbonText</code></strong>: Text for a ribbon or label displayed on the column. <em>(Optional)</em></li>
+<li><strong><code>fieldValue</code></strong>: Boolean value used to display or conditionally render certain elements in the column. <em>(Optional)</em></li>
+<li><strong><code>toggleConfirmationMessage</code></strong>: Custom confirmation messages for toggling states, with separate messages for “on” and “off” states. <em>(Optional)</em></li>
+</ul>
+<h1 id="mylistdetails-configuration"><code>myListDetails</code> Configuration</h1>
+<p>The <code>myListDetails</code> object provides configuration settings for the list component, defining how search, pagination, card appearance, and other features are handled.</p>
+<h2 id="configuration-example">Configuration Example</h2>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">const</span> myListDetails<span class="token punctuation">:</span> CommonListDetails <span class="token operator">=</span> <span class="token punctuation">{</span>
+  dataPath<span class="token punctuation">:</span> <span class="token string">'/api/data'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Endpoint or path to fetch data</span>
+
+  search<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+    isSearch<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Required: Enables search functionality</span>
+    searchPlaceHolder<span class="token punctuation">:</span> <span class="token string">'Search by Order ID or Customer Name'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Placeholder text for the search input</span>
+    isServerSideSearch<span class="token punctuation">:</span> <span class="token keyword">false</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Indicates if search is handled server-side</span>
+    inputAppearance<span class="token punctuation">:</span> <span class="token string">'outline'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Style of the search input</span>
+    localSearchFields<span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">'orderId'</span><span class="token punctuation">,</span> <span class="token string">'customerName'</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Fields used for local search</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+  pagination<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+    isPagination<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Required: Enables pagination</span>
+    isServerSidePagination<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Indicates if pagination is handled server-side</span>
+    paginatorPosition<span class="token punctuation">:</span> <span class="token string">'flex-end'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Aligns paginator to the end</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+  isRowClickable<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Allows row to be clickable</span>
+  cardMinHeight<span class="token punctuation">:</span> <span class="token string">'100px'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Minimum height of the cards</span>
+  cardHeaderFontColor<span class="token punctuation">:</span> <span class="token string">'black'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Font color for the card header</span>
+  cardHeaderClass<span class="token punctuation">:</span> <span class="token string">'card-header'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: CSS class for the card header</span>
+  isShowRadioButton<span class="token punctuation">:</span> <span class="token keyword">false</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Hides radio buttons</span>
+  contentAlignment<span class="token punctuation">:</span> <span class="token string">'left'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Aligns content to the left</span>
+
+  errorHandler<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Enables error handling</span>
+  noRecordFound<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+    url<span class="token punctuation">:</span> <span class="token string">'/images/no-data.png'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Image URL when no data is found</span>
+    text<span class="token punctuation">:</span> <span class="token string">'No records available'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Message when no records are found</span>
+    isShowDefaultImg<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Displays a default image if true</span>
+    <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'no-data-class'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: CSS class for styling the "no records" message</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  isFreshPage<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+    isNew<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Required: Indicates page is newly loaded</span>
+    url<span class="token punctuation">:</span> <span class="token string">'/images/new-data.png'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Image for a fresh page</span>
+    text<span class="token punctuation">:</span> <span class="token string">'Welcome to the new data page'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Message for a fresh page</span>
+    <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'fresh-page-class'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: CSS class for fresh page styling</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+  customMoreActionIcon<span class="token punctuation">:</span> <span class="token string">'more_vert'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Icon for additional actions</span>
+  badgeCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+    field<span class="token punctuation">:</span> <span class="token string">'status'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Field used for badge condition</span>
+    value<span class="token punctuation">:</span> <span class="token string">'Pending'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Value for badge display</span>
+    displayText<span class="token punctuation">:</span> <span class="token string">'Pending'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Text displayed on the badge</span>
+    textColor<span class="token punctuation">:</span> <span class="token string">'white'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Text color on the badge</span>
+    backgroundColor<span class="token punctuation">:</span> <span class="token string">'blue'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Background color of the badge</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+  cardBorderColor<span class="token punctuation">:</span> <span class="token string">'gray'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Color of the card border</span>
+  cardBorderCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+    field<span class="token punctuation">:</span> <span class="token string">'status'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field used for border condition</span>
+    condition<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      <span class="token string">'Pending'</span><span class="token punctuation">:</span> <span class="token string">'border-yellow'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Border class for Pending status</span>
+      <span class="token string">'Completed'</span><span class="token punctuation">:</span> <span class="token string">'border-green'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Border class for Completed status</span>
+      <span class="token string">'Cancelled'</span><span class="token punctuation">:</span> <span class="token string">'border-red'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Border class for Cancelled status</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+  toggleFailed<span class="token punctuation">:</span> <span class="token keyword">false</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Resets data on toggle operation failure</span>
+  clearSelectedData<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Clears selected data if true</span>
+
+  customMenuAction<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+    customMenuActionIcon<span class="token punctuation">:</span> <span class="token string">'settings'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Icon for custom menu action</span>
+    customMenuIsDisplay<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Required: Indicates if the custom menu should be displayed</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+</code></pre>
+<h2 id="properties-explained-1">Properties Explained</h2>
+<ul>
+<li>
+<p><strong><code>dataPath</code></strong>: Defines the API endpoint or path for fetching data. <em>(Required)</em></p>
+</li>
+<li>
+<p><strong><code>search</code></strong>:</p>
+<ul>
+<li><strong><code>isSearch</code></strong>: Enables or disables search functionality within the component. <em>(Required)</em></li>
+<li><strong><code>searchPlaceHolder</code></strong>: Placeholder text for the search input field. <em>(Optional)</em></li>
+<li><strong><code>isServerSideSearch</code></strong>: Specifies if the search is managed server-side rather than locally. <em>(Optional)</em></li>
+<li><strong><code>inputAppearance</code></strong>: Defines the style of the search input (e.g., “outline”). <em>(Optional)</em></li>
+<li><strong><code>localSearchFields</code></strong>: An array of field names that are used for local search filtering. <em>(Optional)</em></li>
+</ul>
+</li>
+<li>
+<p><strong><code>pagination</code></strong>:</p>
+<ul>
+<li><strong><code>isPagination</code></strong>: Enables pagination for the list of data items. <em>(Required)</em></li>
+<li><strong><code>isServerSidePagination</code></strong>: Specifies if pagination is handled server-side, allowing large datasets to load in sections. <em>(Optional)</em></li>
+<li><strong><code>paginatorPosition</code></strong>: Sets the alignment of the paginator to start, end, or center. <em>(Optional)</em></li>
+</ul>
+</li>
+<li>
+<p><strong><code>isRowClickable</code></strong>: Indicates if rows in the list are clickable for further interaction. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>cardMinHeight</code></strong>: Sets a minimum height for cards in the list. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>cardHeaderFontColor</code></strong>: Specifies the font color for the card headers. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>cardHeaderClass</code></strong>: Defines a CSS class for custom styling of card headers. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>isShowRadioButton</code></strong>: Shows radio buttons within the list items when enabled. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>contentAlignment</code></strong>: Specifies the alignment of the content within the card (e.g., “left”, “right”, “center”). <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>errorHandler</code></strong>: Enables error handling mechanisms within the component. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>noRecordFound</code></strong>: Configuration for displaying a message or image when no records are found:</p>
+<ul>
+<li><strong><code>url</code></strong>: URL for an image displayed when no data is found. <em>(Optional)</em></li>
+<li><strong><code>text</code></strong>: Message displayed when no records are found. <em>(Optional)</em></li>
+<li><strong><code>isShowDefaultImg</code></strong>: Shows a default image if set to <code>true</code>. <em>(Optional)</em></li>
+<li><strong><code>class</code></strong>: CSS class for styling the “no records” message. <em>(Optional)</em></li>
+</ul>
+</li>
+<li>
+<p><strong><code>isFreshPage</code></strong>: Configuration for displaying a message when the page is newly loaded or refreshed:</p>
+<ul>
+<li><strong><code>isNew</code></strong>: Indicates if the page is in a new state. <em>(Required)</em></li>
+<li><strong><code>url</code></strong>: URL for an image on the fresh page. <em>(Required)</em></li>
+<li><strong><code>text</code></strong>: Message for fresh page state. <em>(Required)</em></li>
+<li><strong><code>class</code></strong>: CSS class for styling the fresh page message. <em>(Optional)</em></li>
+</ul>
+</li>
+<li>
+<p><strong><code>customMoreActionIcon</code></strong>: Icon used for additional actions in the component. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>badgeCondition</code></strong>: Specifies badge display conditions:</p>
+<ul>
+<li><strong><code>field</code></strong>: Field used to determine when the badge is displayed. <em>(Optional)</em></li>
+<li><strong><code>value</code></strong>: Value for triggering the badge display. <em>(Optional)</em></li>
+<li><strong><code>displayText</code></strong>: Text shown on the badge. <em>(Optional)</em></li>
+<li><strong><code>textColor</code></strong>: Color of the badge text. <em>(Optional)</em></li>
+<li><strong><code>backgroundColor</code></strong>: Background color of the badge. <em>(Optional)</em></li>
+</ul>
+</li>
+<li>
+<p><strong><code>cardBorderColor</code></strong>: Specifies the border color of the card. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>cardBorderCondition</code></strong>: Conditions for changing the card border based on specific field values:</p>
+<ul>
+<li><strong><code>field</code></strong>: Field used to evaluate border conditions. <em>(Required)</em></li>
+<li><strong><code>condition</code></strong>: Maps specific values to corresponding border classes. <em>(Required)</em></li>
+</ul>
+</li>
+<li>
+<p><strong><code>toggleFailed</code></strong>: Resets data if a toggle operation fails. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>clearSelectedData</code></strong>: Clears selected data within the component when set to true. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>customMenuAction</code></strong>:</p>
+<ul>
+<li><strong><code>customMenuActionIcon</code></strong>: Icon for the custom menu action in the component. <em>(Optional)</em></li>
+<li><strong><code>customMenuIsDisplay</code></strong>: Determines whether the custom menu is displayed. <em>(Required)</em></li>
+</ul>
+</li>
+</ul>
+<h1 id="headeractions-configuration"><code>headerActions</code> Configuration</h1>
+<p>The <code>headerActions</code> array defines the actions available in the header of the component. Each action is configured using different types and associated details.</p>
+<h2 id="configuration-example-1">Configuration Example</h2>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">const</span> headerActions<span class="token punctuation">:</span> HeaderAction<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token keyword">type</span><span class="token punctuation">:</span> HeaderActionType<span class="token punctuation">.</span>Dropdown<span class="token punctuation">,</span> <span class="token comment">// Required: Specifies the type of header action</span>
+    dropDownDetails<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Required: Configuration details for dropdown actions</span>
+      values<span class="token punctuation">:</span> <span class="token punctuation">[</span> <span class="token comment">// Required: Array of dropdown options</span>
+        <span class="token punctuation">{</span> id<span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">,</span> locationName<span class="token punctuation">:</span> <span class="token string">'New York'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> id<span class="token punctuation">:</span> <span class="token number">2</span><span class="token punctuation">,</span> locationName<span class="token punctuation">:</span> <span class="token string">'San Francisco'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token punctuation">]</span><span class="token punctuation">,</span>
+      label<span class="token punctuation">:</span> <span class="token string">'Select Location'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Label for the dropdown</span>
+      defaultOption<span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token comment">// Required: Default selected option (by id)</span>
+      matValueField<span class="token punctuation">:</span> <span class="token string">'id'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field to use as the value</span>
+      matLabelField<span class="token punctuation">:</span> <span class="token string">'locationName'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Field to use as the label</span>
+      target<span class="token punctuation">:</span> <span class="token string">'locationDropdown'</span> <span class="token comment">// Required: Target identifier for dropdown action</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span>
+    <span class="token keyword">type</span><span class="token punctuation">:</span> HeaderActionType<span class="token punctuation">.</span>Icon<span class="token punctuation">,</span> <span class="token comment">// Required: Specifies the type of header action</span>
+    iconDetails<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Required: Configuration details for icon actions</span>
+      name<span class="token punctuation">:</span> <span class="token string">'search'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Icon name</span>
+      value<span class="token punctuation">:</span> <span class="token string">'SearchFunction'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Function or action associated with the icon</span>
+      toolTip<span class="token punctuation">:</span> <span class="token string">'Search'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Tooltip text for the icon</span>
+      iconColor<span class="token punctuation">:</span> <span class="token string">'blue'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Color of the icon</span>
+      isConditionApplied<span class="token punctuation">:</span> <span class="token keyword">false</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Indicates if a condition is applied</span>
+      buttonText<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional: Not used for Icon type</span>
+      buttonType<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional: Not used for Icon type</span>
+      conditionType<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional: Type of condition applied</span>
+      target<span class="token punctuation">:</span> <span class="token string">'searchIcon'</span> <span class="token comment">// Required: Target identifier for icon action</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span>
+    <span class="token keyword">type</span><span class="token punctuation">:</span> HeaderActionType<span class="token punctuation">.</span>Button<span class="token punctuation">,</span> <span class="token comment">// Required: Specifies the type of header action</span>
+    iconDetails<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Required: Configuration details for button actions</span>
+      name<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional: Not used for Button type</span>
+      value<span class="token punctuation">:</span> <span class="token string">'refresh'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Function or action associated with the button</span>
+      toolTip<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional: Not used for Button type</span>
+      iconColor<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional: Not used for Button type</span>
+      isConditionApplied<span class="token punctuation">:</span> <span class="token keyword">false</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Indicates if a condition is applied</span>
+      buttonText<span class="token punctuation">:</span> <span class="token string">'Refresh'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Text displayed on the button</span>
+      buttonType<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional: Not used for Button type</span>
+      conditionType<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional: Type of condition applied</span>
+      target<span class="token punctuation">:</span> <span class="token string">'refreshButton'</span> <span class="token comment">// Required: Target identifier for button action</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span>
+    <span class="token keyword">type</span><span class="token punctuation">:</span> HeaderActionType<span class="token punctuation">.</span>Filter<span class="token punctuation">,</span> <span class="token comment">// Required: Specifies the type of header action</span>
+    filterDetails<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Required: Configuration details for filter actions</span>
+      toolTip<span class="token punctuation">:</span> <span class="token string">'Filter'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Tooltip text for the filter action</span>
+      values<span class="token punctuation">:</span> <span class="token punctuation">[</span> <span class="token comment">// Required: Array of filter options</span>
+        <span class="token punctuation">{</span> label<span class="token punctuation">:</span> <span class="token string">'Sort by Date'</span><span class="token punctuation">,</span> column<span class="token punctuation">:</span> <span class="token string">'orderDate'</span><span class="token punctuation">,</span> order<span class="token punctuation">:</span> <span class="token string">'asc'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> label<span class="token punctuation">:</span> <span class="token string">'Sort by Amount'</span><span class="token punctuation">,</span> column<span class="token punctuation">:</span> <span class="token string">'totalAmount'</span><span class="token punctuation">,</span> order<span class="token punctuation">:</span> <span class="token string">'desc'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token punctuation">]</span><span class="token punctuation">,</span>
+      target<span class="token punctuation">:</span> <span class="token string">'filterDropdown'</span> <span class="token comment">// Required: Target identifier for filter action</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+</code></pre>
+<h2 id="properties-explained-2">Properties Explained</h2>
+<ul>
+<li>
+<p><strong><code>type</code></strong>: Specifies the type of header action ( HeaderActionType` Enum ). <em>(Required)</em></p>
+<ul>
+<li><code>Dropdown</code></li>
+<li><code>DatePicker</code></li>
+<li><code>Icon</code></li>
+<li><code>Filter</code></li>
+<li><code>Button</code></li>
+</ul>
+</li>
+<li>
+<p><strong><code>dropDownDetails</code></strong>: Configuration for dropdown actions. <em>(Required for <code>Dropdown</code> type)</em></p>
+<ul>
+<li><strong><code>values</code></strong>: Array of dropdown options, each with an <code>id</code> and <code>locationName</code>. <em>(Required)</em></li>
+<li><strong><code>label</code></strong>: Label for the dropdown. <em>(Required)</em></li>
+<li><strong><code>defaultOption</code></strong>: Default selected option by <code>id</code>. <em>(Required)</em></li>
+<li><strong><code>matValueField</code></strong>: Field used as the value. <em>(Required)</em></li>
+<li><strong><code>matLabelField</code></strong>: Field used as the label. <em>(Required)</em></li>
+<li><strong><code>target</code></strong>: Target identifier for the dropdown action. <em>(Required)</em></li>
+</ul>
+</li>
+<li>
+<p><strong><code>iconDetails</code></strong>: Configuration for icon actions. <em>(Required for <code>Icon</code> and <code>Button</code> types)</em></p>
+<ul>
+<li><strong><code>name</code></strong>: Icon name. <em>(Optional)</em></li>
+<li><strong><code>value</code></strong>: Function or action associated with the icon or button. <em>(Required)</em></li>
+<li><strong><code>toolTip</code></strong>: Tooltip text. <em>(Optional)</em></li>
+<li><strong><code>iconColor</code></strong>: Color of the icon. <em>(Optional)</em></li>
+<li><strong><code>isConditionApplied</code></strong>: Indicates if a condition is applied. <em>(Optional)</em></li>
+<li><strong><code>buttonText</code></strong>: Text displayed on the button. <em>(Required for <code>Button</code> type)</em></li>
+<li><strong><code>buttonType</code></strong>: Type of button (not used for <code>Icon</code> type). <em>(Optional)</em></li>
+<li><strong><code>conditionType</code></strong>: Type of condition applied. <em>(Optional)</em></li>
+<li><strong><code>target</code></strong>: Target identifier for the action. <em>(Required)</em></li>
+</ul>
+</li>
+<li>
+<p><strong><code>filterDetails</code></strong>: Configuration for filter actions. <em>(Required for <code>Filter</code> type)</em></p>
+<ul>
+<li><strong><code>toolTip</code></strong>: Tooltip text for the filter action. <em>(Required)</em></li>
+<li><strong><code>values</code></strong>: Array of filter options, each with <code>label</code>, <code>column</code>, and <code>order</code>. <em>(Required)</em></li>
+<li><strong><code>target</code></strong>: Target identifier for the filter action. <em>(Required)</em></li>
+</ul>
+</li>
+</ul>
+<h1 id="headeractiontype-enum"><code>HeaderActionType</code> Enum</h1>
+<p>The <code>HeaderActionType</code> enum defines the types of actions that can be configured in the header of the component. Each type corresponds to a specific action and has associated configuration details.</p>
+<h2 id="enum-definition">Enum Definition</h2>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">export</span> <span class="token keyword">enum</span> HeaderActionType <span class="token punctuation">{</span>
+  Dropdown <span class="token operator">=</span> <span class="token string">'Dropdown'</span><span class="token punctuation">,</span>
+  DatePicker <span class="token operator">=</span> <span class="token string">'DatePicker'</span><span class="token punctuation">,</span>
+  Icon <span class="token operator">=</span> <span class="token string">'Icon'</span><span class="token punctuation">,</span>
+  Filter <span class="token operator">=</span> <span class="token string">'Filter'</span><span class="token punctuation">,</span>
+  Button <span class="token operator">=</span> <span class="token string">'Button'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span>
+
+</code></pre>
+<h2 id="enum-values">Enum Values</h2>
+<ul>
+<li><strong><code>Dropdown</code></strong>: Represents a dropdown action, which allows users to select from a list of options.</li>
+<li><strong><code>DatePicker</code></strong>: Represents a date picker action, which allows users to select dates from a calendar.</li>
+<li><strong><code>Icon</code></strong>: Represents an icon action, which can trigger a specific function or action and may include a tooltip.</li>
+<li><strong><code>Filter</code></strong>: Represents a filter action, which allows users to sort or filter data based on specified criteria.</li>
+<li><strong><code>Button</code></strong>: Represents a button action, which triggers a specific function or action and displays text on the button.</li>
+</ul>
+<h1 id="actionicons-configuration"><code>actionIcons</code> Configuration</h1>
+<p>The <code>actionIcons</code> array defines the action icons used in the component. Each icon is configured with details that specify its appearance and functionality.</p>
+<h2 id="configuration-example-2">Configuration Example</h2>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">const</span> actionIcons<span class="token punctuation">:</span> RowActionIcons<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    iconName<span class="token punctuation">:</span> <span class="token string">'edit'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Name of the icon to display</span>
+    toolTip<span class="token punctuation">:</span> <span class="token string">'Edit'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Tooltip text for the icon</span>
+    target<span class="token punctuation">:</span> <span class="token string">'editOrder'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Event or action associated with the icon</span>
+    iconType<span class="token punctuation">:</span> <span class="token string">'material'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Type of icon, e.g., 'material', 'font-awesome'</span>
+    iconColor<span class="token punctuation">:</span> <span class="token string">'blue'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Color of the icon</span>
+    field<span class="token punctuation">:</span> <span class="token string">'orderId'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Field associated with the icon</span>
+    value<span class="token punctuation">:</span> <span class="token number">12345</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Value associated with the icon</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span>
+    iconName<span class="token punctuation">:</span> <span class="token string">'delete'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Name of the icon to display</span>
+    toolTip<span class="token punctuation">:</span> <span class="token string">'Delete'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Tooltip text for the icon</span>
+    target<span class="token punctuation">:</span> <span class="token string">'deleteOrder'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Event or action associated with the icon</span>
+    iconType<span class="token punctuation">:</span> <span class="token string">'font-awesome'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Type of icon, e.g., 'material', 'font-awesome'</span>
+    iconColor<span class="token punctuation">:</span> <span class="token string">'red'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Color of the icon</span>
+    field<span class="token punctuation">:</span> <span class="token string">'orderId'</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Field associated with the icon</span>
+    value<span class="token punctuation">:</span> <span class="token number">67890</span><span class="token punctuation">,</span> <span class="token comment">// Optional: Value associated with the icon</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+</code></pre>
+<h2 id="properties-explained-3">Properties Explained</h2>
+<ul>
+<li>
+<p><strong><code>iconName</code></strong>: Specifies the name of the icon to display. <em>(Required)</em></p>
+</li>
+<li>
+<p><strong><code>toolTip</code></strong>: Tooltip text that appears when hovering over the icon. <em>(Required)</em></p>
+</li>
+<li>
+<p><strong><code>target</code></strong>: Event or action associated with the icon. <em>(Required)</em></p>
+</li>
+<li>
+<p><strong><code>iconType</code></strong>: Type of icon. For example, ‘material’, ‘font-awesome’, etc. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>iconColor</code></strong>: Color of the icon. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>field</code></strong>: Field associated with the icon. <em>(Optional)</em></p>
+</li>
+<li>
+<p><strong><code>value</code></strong>: Value associated with the icon. <em>(Optional)</em></p>
+<ul>
+<li><strong>Type:</strong> <code>string | boolean | number</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="moreactions-configuration"><code>moreActions</code> Configuration</h2>
+<p>The <code>moreActions</code> array defines additional actions that can be performed on a row within a component. Each action is configured using the <code>RowMoreActionIcons</code> interface, which includes details about the action’s display name, event, and associated values.</p>
+<h3 id="configuration-example-3">Configuration Example</h3>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">const</span> moreActions<span class="token punctuation">:</span> RowMoreActionIcons<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    displayName<span class="token punctuation">:</span> <span class="token string">'Approve Order'</span><span class="token punctuation">,</span> <span class="token comment">// Required: Display name for the action</span>
+    event<span class="token punctuation">:</span> <span class="token string">'approveOrder'</span><span class="token punctuation">,</span>        <span class="token comment">// Required: Event or action to be triggered</span>
+    values<span class="token punctuation">:</span> <span class="token string">'onApprove'</span><span class="token punctuation">,</span>          <span class="token comment">// Required: Value or function associated with the action</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span>
+    displayName<span class="token punctuation">:</span> <span class="token string">'Reject Order'</span><span class="token punctuation">,</span>  <span class="token comment">// Required: Display name for the action</span>
+    event<span class="token punctuation">:</span> <span class="token string">'rejectOrder'</span><span class="token punctuation">,</span>         <span class="token comment">// Required: Event or action to be triggered</span>
+    values<span class="token punctuation">:</span> <span class="token string">'onReject'</span><span class="token punctuation">,</span>           <span class="token comment">// Required: Value or function associated with the action</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+</code></pre>
+<h2 id="properties-explained-4">Properties Explained</h2>
+<ul>
+<li>
+<p><strong><code>displayName</code></strong>: Specifies the name to be displayed for the action. <em>(Required)</em></p>
+</li>
+<li>
+<p><strong><code>event</code></strong>: Defines the event or action that will be triggered when the user selects the action. <em>(Required)</em></p>
+</li>
+<li>
+<p><strong><code>values</code></strong>: Specifies the value or function associated with the action, which will be executed when the action is triggered. <em>(Required)</em></p>
+</li>
+</ul>
+<h2 id="example-implementation">Example Implementation</h2>
+<p>Below is a basic example of how you might implement the <code>ZenCommonListComponent</code> in your project:</p>
+<pre class=" language-typescript"><code class="prism  language-typescript"><span class="token keyword">import</span> <span class="token punctuation">{</span> Component <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@angular/core'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> 
+  HeaderAction<span class="token punctuation">,</span> 
+  CommonListDetails<span class="token punctuation">,</span> 
+  CommonListCustomEvent<span class="token punctuation">,</span> 
+  HeaderActionType<span class="token punctuation">,</span> 
+  CommonListColumnDetails<span class="token punctuation">,</span> 
+  RowActionIcons<span class="token punctuation">,</span> 
+  RowMoreActionIcons 
+<span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@zen/common-list'</span><span class="token punctuation">;</span>
+
+@<span class="token function">Component</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+  selector<span class="token punctuation">:</span> <span class="token string">'app-example'</span><span class="token punctuation">,</span>
+  template<span class="token punctuation">:</span> <span class="token template-string"><span class="token string">`
+    &lt;zen-common-list
+      [columnDetails]="myColumnDetails"         &lt;!-- Defines the columns to be displayed in the list --&gt;
+      [commonList]="myListDetails"              &lt;!-- Provides the details for searching and pagination --&gt;
+      [service]="listService"                   &lt;!-- Binds the service for fetching list data --&gt;
+      [headerActions]="headerActions"           &lt;!-- Configures the actions available in the header --&gt;
+      [actionsIcon]="actionIcons"               &lt;!-- Defines icons for actions on rows --&gt;
+      [moreActionsIcon]="moreActions"           &lt;!-- Defines additional actions for rows --&gt;
+      [singleItemSelect]="true"                 &lt;!-- Enables single item selection with radio buttons --&gt;
+      [customMatMenu]="customMatMenu"            &lt;!-- Passes a custom Material menu template --&gt;
+      [showCustomMenu]="showCustomMenu"         &lt;!-- Controls the visibility of the custom menu --&gt;
+      [clickable]="true"                        &lt;!-- Indicates if rows are clickable --&gt;
+      [errorHandler]="false"                    &lt;!-- Specifies whether error handling is enabled --&gt;
+      (customEvent)="onCustomEvent($event)"&gt;    &lt;!-- Handles custom events emitted by the list --&gt;
+    &lt;/zen-common-list&gt;
+
+    &lt;!-- Custom Material Menu Template --&gt;
+    &lt;zen-menu #customMatMenu (menuOpened)="showCustomMenu = $event" [show]="showCustomMenu" [hasBackdrop]="false"&gt;
+      &lt;div class="card__menu-item"&gt; Hello &lt;/div&gt;
+      &lt;div class="card__menu-item"&gt; Welcome &lt;/div&gt;
+    &lt;/zen-menu&gt;
+  `</span></span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword">export</span> <span class="token keyword">class</span> <span class="token class-name">ExampleComponent</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Sample Column Details</span>
+  myColumnDetails<span class="token punctuation">:</span> CommonListColumnDetails<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">[</span>
+      <span class="token punctuation">{</span> 
+        dataField<span class="token punctuation">:</span> <span class="token string">'checked'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'CheckBox'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        displayCondition<span class="token punctuation">:</span> <span class="token string">'isHideCheckBox'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        columnName<span class="token punctuation">:</span> <span class="token string">'Select'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        fxFlex<span class="token punctuation">:</span> <span class="token number">5</span> <span class="token comment">// Optional</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span>
+      <span class="token punctuation">{</span> 
+        dataField<span class="token punctuation">:</span> <span class="token string">'orderId'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Text'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'order-id'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        columnName<span class="token punctuation">:</span> <span class="token string">'Order ID'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        fxFlex<span class="token punctuation">:</span> <span class="token number">10</span> <span class="token comment">// Optional</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token punctuation">{</span> 
+        dataField<span class="token punctuation">:</span> <span class="token string">'customerName'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Text'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'customer-name'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        columnName<span class="token punctuation">:</span> <span class="token string">'Customer Name'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        fxFlex<span class="token punctuation">:</span> <span class="token number">20</span> <span class="token comment">// Optional</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token punctuation">{</span> 
+        dataField<span class="token punctuation">:</span> <span class="token string">'orderDate'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'DateTime'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'order-date'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        columnName<span class="token punctuation">:</span> <span class="token string">'Order Date'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        fxFlex<span class="token punctuation">:</span> <span class="token number">15</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        format<span class="token punctuation">:</span> <span class="token string">'MM/DD/YYYY'</span> <span class="token comment">// Optional</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token punctuation">{</span> 
+        dataField<span class="token punctuation">:</span> <span class="token string">'totalAmount'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Amount'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'total-amount'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        columnName<span class="token punctuation">:</span> <span class="token string">'Total Amount'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        fxFlex<span class="token punctuation">:</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        currency<span class="token punctuation">:</span> <span class="token string">'$'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        isFloat<span class="token punctuation">:</span> <span class="token keyword">true</span> <span class="token comment">// Optional</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span>
+      <span class="token punctuation">{</span> 
+        dataField<span class="token punctuation">:</span> <span class="token string">'status'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Text'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'status'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        columnName<span class="token punctuation">:</span> <span class="token string">'Status'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        fxFlex<span class="token punctuation">:</span> <span class="token number">15</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        classCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Optional</span>
+          <span class="token string">'Pending'</span><span class="token punctuation">:</span> <span class="token string">'status-pending'</span><span class="token punctuation">,</span>
+          <span class="token string">'Completed'</span><span class="token punctuation">:</span> <span class="token string">'status-completed'</span><span class="token punctuation">,</span>
+          <span class="token string">'Cancelled'</span><span class="token punctuation">:</span> <span class="token string">'status-cancelled'</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        iconCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Optional</span>
+          <span class="token string">'Pending'</span><span class="token punctuation">:</span> <span class="token string">'pending-icon'</span><span class="token punctuation">,</span>
+          <span class="token string">'Completed'</span><span class="token punctuation">:</span> <span class="token string">'completed-icon'</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        toolTipCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Optional</span>
+          <span class="token string">'Pending'</span><span class="token punctuation">:</span> <span class="token string">'This order is pending'</span><span class="token punctuation">,</span>
+          <span class="token string">'Completed'</span><span class="token punctuation">:</span> <span class="token string">'This order is completed'</span>
+        <span class="token punctuation">}</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token punctuation">{</span> 
+        dataField<span class="token punctuation">:</span> <span class="token string">'paymentMethod'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">type</span><span class="token punctuation">:</span> <span class="token string">'Text'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token keyword">class</span><span class="token punctuation">:</span> <span class="token string">'payment-method'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        columnName<span class="token punctuation">:</span> <span class="token string">'Payment Method'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        fxFlex<span class="token punctuation">:</span> <span class="token number">15</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        linkText<span class="token punctuation">:</span> <span class="token string">'View Payment Details'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        displayCondition<span class="token punctuation">:</span> <span class="token string">'showPaymentMethod'</span> <span class="token comment">// Optional</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Sample List Details</span>
+  myListDetails<span class="token punctuation">:</span> CommonListDetails <span class="token operator">=</span> <span class="token punctuation">{</span>
+    search<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      isSearch<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+      searchPlaceHolder<span class="token punctuation">:</span> <span class="token string">'Search by Order ID or Customer Name'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+      isServerSideSearch<span class="token punctuation">:</span> <span class="token keyword">false</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+      inputAppearance<span class="token punctuation">:</span> <span class="token string">'outline'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+      localSearchFields<span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">'orderId'</span><span class="token punctuation">,</span> <span class="token string">'customerName'</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    pagination<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      isPagination<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+      isServerSidePagination<span class="token punctuation">:</span> <span class="token keyword">true</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    cardMinHeight<span class="token punctuation">:</span> <span class="token string">'100px'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+    cardHeaderClass<span class="token punctuation">:</span> <span class="token string">'card-header'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+    badgeCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      field<span class="token punctuation">:</span> <span class="token string">'status'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+      value<span class="token punctuation">:</span> <span class="token string">'Pending'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+      displayText<span class="token punctuation">:</span> <span class="token string">'Pending'</span> <span class="token comment">// Optional</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    cardBorderClass<span class="token punctuation">:</span> <span class="token string">'border'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+    cardBorderCondition<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      field<span class="token punctuation">:</span> <span class="token string">'status'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+      condition<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+        <span class="token string">'Pending'</span><span class="token punctuation">:</span> <span class="token string">'border-yellow'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token string">'Completed'</span><span class="token punctuation">:</span> <span class="token string">'border-green'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        <span class="token string">'Cancelled'</span><span class="token punctuation">:</span> <span class="token string">'border-red'</span> <span class="token comment">// Required</span>
+      <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    contentAlignment<span class="token punctuation">:</span> <span class="token string">'align-left'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+    cardHeaderFontColor<span class="token punctuation">:</span> <span class="token string">'black'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+    customMenuAction<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      customMenuActionIcon<span class="token punctuation">:</span> <span class="token string">'settings'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+      customMenuIsDisplay<span class="token punctuation">:</span> <span class="token keyword">true</span> <span class="token comment">// Required</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Sample Header Actions</span>
+  headerActions<span class="token punctuation">:</span> HeaderAction<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> HeaderActionType<span class="token punctuation">.</span>Dropdown<span class="token punctuation">,</span> <span class="token comment">// Required</span>
+      dropDownDetails<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Required</span>
+        values<span class="token punctuation">:</span> <span class="token punctuation">[</span> <span class="token comment">// Required</span>
+          <span class="token punctuation">{</span> id<span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">,</span> locationName<span class="token punctuation">:</span> <span class="token string">'New York'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span> id<span class="token punctuation">:</span> <span class="token number">2</span><span class="token punctuation">,</span> locationName<span class="token punctuation">:</span> <span class="token string">'San Francisco'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">]</span><span class="token punctuation">,</span>
+        label<span class="token punctuation">:</span> <span class="token string">'Select Location'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        defaultOption<span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        matValueField<span class="token punctuation">:</span> <span class="token string">'id'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        matLabelField<span class="token punctuation">:</span> <span class="token string">'locationName'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> HeaderActionType<span class="token punctuation">.</span>Icon<span class="token punctuation">,</span> <span class="token comment">// Required</span>
+      iconDetails<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Required</span>
+        name<span class="token punctuation">:</span> <span class="token string">'search'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        value<span class="token punctuation">:</span> <span class="token string">'SearchFunction'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        toolTip<span class="token punctuation">:</span> <span class="token string">'Search'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        iconColor<span class="token punctuation">:</span> <span class="token string">'blue'</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        isConditionApplied<span class="token punctuation">:</span> <span class="token keyword">false</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        buttonText<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional, not used for Icon type</span>
+        buttonType<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional, not used for Icon type</span>
+        conditionType<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> HeaderActionType<span class="token punctuation">.</span>Button<span class="token punctuation">,</span> <span class="token comment">// Required</span>
+      iconDetails<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Required</span>
+        name<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional, not used for Button type</span>
+        value<span class="token punctuation">:</span> <span class="token string">'refresh'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        toolTip<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional, not used for Button type</span>
+        iconColor<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional, not used for Button type</span>
+        isConditionApplied<span class="token punctuation">:</span> <span class="token keyword">false</span><span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        buttonText<span class="token punctuation">:</span> <span class="token string">'Refresh'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        buttonType<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+        conditionType<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token comment">// Optional</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+      <span class="token keyword">type</span><span class="token punctuation">:</span> HeaderActionType<span class="token punctuation">.</span>Filter<span class="token punctuation">,</span> <span class="token comment">// Required</span>
+      filterDetails<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token comment">// Required</span>
+        toolTip<span class="token punctuation">:</span> <span class="token string">'Filter'</span><span class="token punctuation">,</span> <span class="token comment">// Required</span>
+        values<span class="token punctuation">:</span> <span class="token punctuation">[</span> <span class="token comment">// Required</span>
+          <span class="token punctuation">{</span> label<span class="token punctuation">:</span> <span class="token string">'Sort by Date'</span><span class="token punctuation">,</span> column<span class="token punctuation">:</span> <span class="token string">'orderDate'</span><span class="token punctuation">,</span> order<span class="token punctuation">:</span> <span class="token string">'asc'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span> label<span class="token punctuation">:</span> <span class="token string">'Sort by Amount'</span><span class="token punctuation">,</span> column<span class="token punctuation">:</span> <span class="token string">'totalAmount'</span><span class="token punctuation">,</span> order<span class="token punctuation">:</span> <span class="token string">'desc'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">]</span><span class="token punctuation">,</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Sample Action Icons</span>
+  actionIcons<span class="token punctuation">:</span> RowActionIcons<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> icon<span class="token punctuation">:</span> <span class="token string">'edit'</span><span class="token punctuation">,</span> toolTip<span class="token punctuation">:</span> <span class="token string">'Edit'</span><span class="token punctuation">,</span> event<span class="token punctuation">:</span> <span class="token string">'editOrder'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> icon<span class="token punctuation">:</span> <span class="token string">'delete'</span><span class="token punctuation">,</span> toolTip<span class="token punctuation">:</span> <span class="token string">'Delete'</span><span class="token punctuation">,</span> event<span class="token punctuation">:</span> <span class="token string">'deleteOrder'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Sample More Actions</span>
+  moreActions<span class="token punctuation">:</span> RowMoreActionIcons<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> displayName<span class="token punctuation">:</span> <span class="token string">'Approve Order'</span><span class="token punctuation">,</span> event<span class="token punctuation">:</span> <span class="token string">'approveOrder'</span><span class="token punctuation">,</span> values<span class="token punctuation">:</span> <span class="token string">'onApprove'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> displayName<span class="token punctuation">:</span> <span class="token string">'Reject Order'</span><span class="token punctuation">,</span> event<span class="token punctuation">:</span> <span class="token string">'rejectOrder'</span><span class="token punctuation">,</span> values<span class="token punctuation">:</span> <span class="token string">'onReject'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Method to handle custom events</span>
+  <span class="token function">onCustomEvent</span><span class="token punctuation">(</span>event<span class="token punctuation">:</span> CommonListCustomEvent<span class="token punctuation">)</span><span class="token punctuation">:</span> <span class="token keyword">void</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Received custom event:'</span><span class="token punctuation">,</span> event<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">// Handle the custom event here</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+
+</code></pre>
+<h2 id="conclusion">Conclusion</h2>
+<p>By following the steps outlined in this guide, you can integrate and use the <code>ZenCommonListComponent</code> in your Angular applications to manage and display complex lists of data efficiently. Customize the inputs and handle the outputs according to your application’s specific requirements.</p>
+</div>
+</body>
+
+</html>
